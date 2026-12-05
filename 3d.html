@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#8a5a2b">
+<meta name="robots" content="noindex">
+<title>Obracany widok 3D – Kuchnie Borkowski</title>
+<link rel="icon" href="ikona.png">
+<style>
+* { box-sizing: border-box; }
+html, body { margin: 0; height: 100%; overflow: hidden; font: 15px/1.35 system-ui, "Segoe UI", Roboto, sans-serif; color: #2a2724; }
+.okno3d { position: fixed; inset: 0; background: linear-gradient(#fbfaf8, #ece7df); touch-action: none; }
+.okno3d canvas { display: block; }
+.pasek { position: fixed; top: 0; left: 0; right: 0; z-index: 2; display: flex; align-items: center; gap: 10px; padding: 10px 14px;
+  background: rgba(255,255,255,.88); border-bottom: 1px solid #e2dbd0; }
+.pasek b { font-size: 16px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.pasek a { margin-left: auto; color: #8a5a2b; text-decoration: none; font-weight: 600; white-space: nowrap; font-size: 14px; }
+.podpowiedz { position: fixed; left: 50%; bottom: 46px; transform: translateX(-50%); z-index: 2; font-size: 13px; color: #77706a;
+  background: rgba(255,255,255,.85); padding: 6px 12px; border-radius: 6px; pointer-events: none; white-space: nowrap; }
+.legenda { position: fixed; left: 0; right: 0; bottom: 10px; z-index: 2; display: flex; justify-content: center; flex-wrap: wrap; gap: 12px; font-size: 12.5px; color: #77706a; pointer-events: none; }
+.legenda i { display: inline-block; width: 11px; height: 11px; border-radius: 2px; margin-right: 5px; vertical-align: -1px; }
+.blad { position: fixed; inset: 0; display: flex; align-items: center; justify-content: center; text-align: center; padding: 30px; color: #77706a; }
+</style>
+</head>
+<body>
+<div class="pasek"><b id="tytul">Obracany widok 3D</b><a href="https://borkowskikuchnie.pl/pomiar_scian/" target="_blank" rel="noopener">Kuchnie Borkowski</a></div>
+<div class="okno3d" id="scena"><div class="podpowiedz">przeciągnij palcem, żeby obrócić · dwoma palcami przybliż</div></div>
+<div class="legenda"><span><i style="background:#9fc9e6"></i>okno</span><span><i style="background:#3d8fd1"></i>woda</span><span><i style="background:#f0a23a"></i>gniazdka</span><span><i style="background:#c8a77e"></i>box</span><span><i style="background:#d3c8b8"></i>narożnik</span></div>
+<script src="rysunki.js"></script>
+<script type="module">
+// Podgląd 3D z linku z PDF: …/3d.html#p=<base64url JSON pomiaru>. Bez licencji – pokazuje tylko model z linku.
+import { pokaz } from './widok3d.js';
+const blad = t => { document.getElementById('scena').innerHTML = `<div class="blad">${t}</div>`; };
+try {
+  const z = /[#&]p=([A-Za-z0-9_-]+)/.exec(location.hash);
+  if (!z) throw new Error('brak');
+  const b64 = z[1].replace(/-/g, '+').replace(/_/g, '/');
+  const bajty = Uint8Array.from(atob(b64 + '='.repeat((4 - b64.length % 4) % 4)), c => c.charCodeAt(0));
+  const pm = JSON.parse(new TextDecoder().decode(bajty));
+  if (!pm || typeof pm.sciany !== 'object') throw new Error('brak');
+  pm.narozniki ??= {}; pm.narozniki_gorne ??= {};
+  for (const n of ['przednia', 'lewa', 'prawa', 'lewa_tylna', 'prawa_tylna']) pm.sciany[n] ??= {};
+  if (pm.nazwa) { document.getElementById('tytul').textContent = pm.nazwa; document.title = pm.nazwa + ' – widok 3D'; }
+  pokaz(document.getElementById('scena'), pm);
+} catch (e) {
+  blad(e.message === 'brak' ? 'Ten link nie zawiera pomiaru.<br>Otwórz link z PDF z aplikacji Pomiar ścian.' : 'Nie udało się pokazać widoku 3D.<br>' + e.message);
+}
+</script>
+</body>
+</html>
