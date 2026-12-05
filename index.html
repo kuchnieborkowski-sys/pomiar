@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#8a5a2b">
+<title>Pomiar ścian</title>
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="ikona.png">
+<style>
+:root { --tlo: #f3f1ed; --panel: #fff; --linia: #ddd8cf; --tekst: #2a2724; --przyg: #77706a; --akcent: #8a5a2b;
+  --blad: #b3261e; --ok: #2f7a3b; --mur: #d9d3c9; --mur-kr: #8f877b; }
+* { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+html, body { margin: 0; background: var(--tlo); color: var(--tekst); font: 16px/1.35 system-ui, "Segoe UI", Roboto, sans-serif; }
+header { position: sticky; top: 0; z-index: 5; background: var(--panel); border-bottom: 1px solid var(--linia); padding: 8px 10px 6px; }
+.gora { display: flex; gap: 6px; align-items: center; }
+.gora input { flex: 1; min-width: 0; font-size: 17px; padding: 7px 9px; border: 1px solid #cfc9bf; border-radius: 8px; }
+button { font: inherit; border: 1px solid var(--linia); background: #fff; color: var(--tekst); border-radius: 8px; padding: 8px 11px; }
+button.glowny { background: var(--akcent); border-color: var(--akcent); color: #fff; font-weight: 600; }
+button.maly { padding: 6px 9px; font-size: 14px; }
+button.link { border: none; background: none; color: var(--akcent); padding: 6px 4px; font-size: 15px; }
+button.usun { border: none; background: none; color: var(--blad); font-size: 20px; padding: 0 6px; line-height: 1; }
+#laser.polaczony { background: #e9f4ea; border-color: var(--ok); color: var(--ok); }
+.zakladki { display: flex; gap: 5px; overflow-x: auto; margin-top: 7px; padding-bottom: 2px; }
+.zakladki button { white-space: nowrap; font-size: 14px; padding: 6px 10px; border-radius: 999px; }
+.zakladki button.akt { background: #f3e6d7; border-color: var(--akcent); color: #6d461f; font-weight: 600; }
+.zakladki button.dane::after { content: " •"; color: var(--akcent); }
+main { padding: 10px 10px 90px; max-width: 1100px; margin: 0 auto; }
+.uklad { display: grid; gap: 10px; }
+.rys { order: -1; }                                   /* telefon: rysunek nad formularzem */
+.rys svg { max-height: 230px; }
+@media (min-width: 820px) { .uklad { grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr); align-items: start; }
+  .rys { order: 0; position: sticky; top: 110px; } .rys svg { max-height: none; } }
+.karta { background: var(--panel); border: 1px solid var(--linia); border-radius: 10px; padding: 10px 12px; margin-bottom: 10px; }
+.karta h3 { margin: 0 0 6px; font-size: 15px; display: flex; justify-content: space-between; align-items: center; }
+.karta small { color: var(--przyg); font-weight: 400; font-size: 12.5px; }
+.pola { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px 8px; }
+.pola.trzy { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+label { display: block; font-size: 12.5px; color: var(--przyg); }
+label input { display: block; width: 100%; margin-top: 2px; font-size: 19px; padding: 7px 8px; text-align: right; border: 1px solid #cfc9bf;
+  border-radius: 7px; background: #fff; font-variant-numeric: tabular-nums; }
+label input:focus { outline: 3px solid #e0b98f; border-color: var(--akcent); background: #fffaf3; }
+label input.zly { border-color: var(--blad); background: #fff3f2; }
+label.suwak { margin: 10px 0; font-size: 14px; } label.suwak input { border: 0; padding: 0; background: none; outline: none; height: 32px; }
+label select { display: block; width: 100%; margin: 2px 0 6px; font-size: 16px; padding: 7px 8px; border: 1px solid #cfc9bf; border-radius: 7px; background: #fff; }
+details.karta summary { cursor: pointer; padding: 2px 0; }
+.pola.pion { margin-top: 6px; }
+.dg { display: flex; gap: 6px; align-items: flex-end; }
+.dg button { flex: 1; font-weight: 700; font-size: 17px; padding: 7px 0; }
+.dg button.akt { background: #f3e6d7; border-color: var(--akcent); color: #6d461f; }
+.wiersz { border-top: 1px solid #eee9e1; padding-top: 6px; margin-top: 6px; }
+.wiersz-n { display: flex; justify-content: space-between; align-items: center; font-size: 13.5px; font-weight: 600; margin-bottom: 3px; }
+.dodaj { display: flex; flex-wrap: wrap; gap: 4px 10px; margin-top: 4px; }
+.info { font-size: 13px; color: var(--przyg); margin: 4px 0 0; }
+.roznica { font-size: 13px; margin-top: 6px; color: #9a6400; }
+.bledy div { background: #fbe6e4; color: var(--blad); border-radius: 7px; padding: 6px 9px; font-size: 13.5px; margin-top: 6px; }
+svg { display: block; width: 100%; height: auto; }
+svg text { font: 12px system-ui, sans-serif; fill: var(--tekst); }
+svg .mur { fill: var(--mur); stroke: var(--mur-kr); }
+svg .nar { fill: #c9bfb0; stroke: var(--mur-kr); }
+svg .nar-g { fill: #b3a184; fill-opacity: .75; stroke: #7a6a52; stroke-dasharray: 5 3; }
+svg .okno { fill: #cfe4f2; stroke: #4d86ad; }
+svg .przej { fill: #fff; stroke: var(--mur-kr); stroke-dasharray: 4 3; }
+svg .box { fill: #f3e9dc; stroke: #6d461f; }
+svg .woda { fill: #d6ecfb; stroke: #2f78b7; }
+svg .gn { fill: #fff2dc; stroke: #b7791f; }
+svg .wym { fill: #6d461f; font-size: 11.5px; }
+svg .lw { stroke: #b08458; fill: none; }
+.lista .poz { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+.lista .poz b { display: block; }
+.lista .poz small { color: var(--przyg); display: block; }
+.lista .poz span { display: inline-block; font-size: 12px; padding: 1px 7px; border-radius: 999px; margin-top: 3px; }
+.stan-nie { background: #fbe6e4; color: var(--blad); }
+.stan-zmieniony { background: #fdf0d8; color: #9a6400; }
+.stan-tak { background: #e9f4ea; color: var(--ok); }
+#toast { position: fixed; left: 50%; bottom: 18px; transform: translateX(-50%); background: #2a2724; color: #fff; padding: 9px 16px;
+  border-radius: 9px; z-index: 20; max-width: 90vw; white-space: pre-line; font-size: 15px; }
+#toast.blad { background: var(--blad); }
+.okno-tlo { position: fixed; inset: 0; z-index: 30; background: rgba(0,0,0,.4); display: flex; align-items: center; justify-content: center; padding: 16px; }
+.okno { background: var(--panel); border-radius: 12px; padding: 14px 16px; width: 100%; max-width: 360px; display: flex; flex-direction: column; gap: 4px; }
+.okno h3 { margin: 0; font-size: 17px; display: flex; justify-content: space-between; align-items: baseline; }
+.okno small { color: var(--przyg); font-size: 12.5px; margin-bottom: 8px; text-align: center; }
+.okno button { padding: 11px; font-size: 16px; }
+details { margin-top: 8px; font-size: 13px; color: var(--przyg); }
+pre { white-space: pre-wrap; word-break: break-all; font-size: 11px; max-height: 160px; overflow: auto; background: #f6f3ee; padding: 6px; }
+</style>
+</head>
+<body>
+<header id="naglowek"></header>
+<main id="tresc"></main>
+<div id="toast" hidden></div>
+<script src="rysunki.js"></script>
+<script src="pomiar.js"></script>
+</body>
+</html>
