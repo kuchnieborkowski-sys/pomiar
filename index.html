@@ -2,7 +2,7 @@
 <html lang="pl">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <meta name="theme-color" content="#8a5a2b">
 <title>Pomiar ścian</title>
 <link rel="manifest" href="manifest.json">
@@ -11,6 +11,8 @@
 :root { --tlo: #f3f1ed; --panel: #fff; --linia: #ddd8cf; --tekst: #2a2724; --przyg: #77706a; --akcent: #8a5a2b;
   --blad: #b3261e; --ok: #2f7a3b; --mur: #d9d3c9; --mur-kr: #8f877b; }
 * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+/* v75: cała aplikacja się nie powiększa palcami (przyciski nie uciekają za ekran) – przybliża się tylko rysunek i 3D */
+html { touch-action: pan-x pan-y; scroll-padding-top: calc(var(--gora, 100px) + 8px); }
 html, body { margin: 0; background: var(--tlo); color: var(--tekst); font: 16px/1.35 system-ui, "Segoe UI", Roboto, sans-serif; }
 header { position: sticky; top: 0; z-index: 5; background: var(--panel); border-bottom: 1px solid var(--linia); padding: 8px 10px 6px; }
 .gora { display: flex; gap: 6px; align-items: center; }
@@ -27,10 +29,28 @@ button.usun { border: none; background: none; color: var(--blad); font-size: 20p
 .zakladki button.dane::after { content: " •"; color: var(--akcent); }
 main { padding: 10px 10px 90px; max-width: 1100px; margin: 0 auto; }
 .uklad { display: grid; gap: 10px; grid-template-columns: minmax(0, 1fr); }
-.rys { order: -1; }                                   /* telefon: rysunek nad formularzem */
-.rys svg { max-height: 300px; }
-@media (min-width: 820px) { .uklad { grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr); align-items: start; }
-  .rys { order: 0; position: sticky; top: 110px; } .rys svg { max-height: none; } }
+/* v75: rysunek i 3D – dwa obrazy tej samej wysokości, przyklejone pod nagłówkiem */
+.obrazy { position: relative; display: grid; gap: 6px; }
+.obraz { position: relative; overflow: hidden; background: var(--panel); border: 1px solid var(--linia); border-radius: 10px; }
+.obraz2d { touch-action: none; }
+.obraz2d svg { width: 100%; height: 100%; transform-origin: 0 0; }
+.naobrazie { position: absolute; top: 4px; right: 4px; z-index: 2; font-size: 17px; line-height: 1; padding: 6px 8px; background: rgba(255,255,255,.88); }
+.obrazy .zwin { position: absolute; left: 50%; bottom: -1px; transform: translate(-50%, 50%); z-index: 3; font-size: 12px; padding: 2px 14px;
+  border-radius: 999px; box-shadow: 0 1px 4px rgba(0,0,0,.2); }
+.obrazy.zwiniete .obraz { display: none; }
+.obrazy.zwiniete .zwin { position: static; transform: none; width: 100%; font-size: 14px; padding: 6px; }
+@media (max-width: 819px) {                          /* telefon / tablet pionowo: oba obrazy obok siebie nad formularzem */
+  .rys { display: contents; }
+  .obrazy { order: -2; position: sticky; top: var(--nagl, 96px); z-index: 4; grid-template-columns: 1fr 1fr;
+    background: var(--tlo); margin: -10px -10px 0; padding: 8px 10px 12px; box-shadow: 0 3px 6px -4px rgba(0,0,0,.3); }
+  .obrazy.zwiniete { padding-bottom: 8px; }
+  .obraz { height: clamp(150px, 30vh, 330px); }
+  .bledy { order: -1; } }
+@media (min-width: 820px) {                          /* szeroki ekran: prawa kolumna, jeden pod drugim */
+  .uklad { grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr); align-items: start; }
+  .rys { position: sticky; top: calc(var(--nagl, 96px) + 8px); }
+  .obraz { height: calc((100vh - var(--nagl, 96px) - 40px) / 2); min-height: 180px; }
+  .rys .bledy { max-height: 30vh; overflow-y: auto; } }
 .karta { background: var(--panel); border: 1px solid var(--linia); border-radius: 10px; padding: 10px 12px; margin-bottom: 10px; }
 .karta h3 { margin: 0 0 6px; font-size: 15px; display: flex; justify-content: space-between; align-items: center; }
 .karta small { color: var(--przyg); font-weight: 400; font-size: 12.5px; }
@@ -62,7 +82,9 @@ details.karta summary { cursor: pointer; padding: 2px 0; }
 .licznik { display: flex; align-items: center; gap: 8px; padding: 4px 0; border-top: 1px solid #eee9e1; }
 .licznik span { flex: 1; font-size: 14px; } .licznik b { min-width: 18px; text-align: center; }
 .licznik button { min-width: 42px; font-size: 18px; font-weight: 700; padding: 4px 0; }
-.sciana-media { border-top: 1px solid #eee9e1; padding: 6px 0 2px; } .sciana-media > b { font-size: 14px; }
+/* v82: każda ściana w osobnej ramce z paskiem nagłówka – czytelnie oddzielone */
+.sciana-media { border: 1px solid #d9cbb8; border-radius: 9px; padding: 0 8px 8px; margin-top: 10px; background: #fcfaf7; overflow: hidden; }
+.sciana-media > b { display: block; font-size: 14.5px; margin: 0 -8px 6px; padding: 6px 10px; background: #f3e6d7; color: #6d461f; border-bottom: 1px solid #e3d2bd; }
 .media { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 5px; }
 .medium { display: inline-flex; } .medium button:first-child:not(:last-child) { border-radius: 8px 0 0 8px; }
 .medium b { color: #fff; background: var(--akcent); border-radius: 999px; padding: 0 6px; font-size: 12px; margin-left: 3px; }
@@ -74,13 +96,9 @@ textarea.uwagi { width: 100%; box-sizing: border-box; font: inherit; font-size: 
 .zasl span { font-size: 14px; } .zasl small { font-size: 12.5px; color: #b08458; }
 .licznik.gorny { border-top: 1px dashed #eee9e1; } .licznik.gorny span { color: var(--przyg); padding-left: 10px; }
 .licznik button.drugi { min-width: auto; font-size: 13.5px; font-weight: 600; padding: 6px 8px; }
-#podglad3d { cursor: grab; } .rys3d { order: -1; } .rys3d .karta { margin-bottom: 0; } .podglad3d small { display: block; text-align: center; }
-#podglad3d { height: 260px; position: relative; overflow: hidden; width: 100%; }
+#podglad3d { cursor: grab; height: 100%; position: relative; overflow: hidden; width: 100%; }
 #podglad3d canvas { display: block; position: absolute; inset: 0; width: 100% !important; height: 100% !important; }
-@media (min-width: 820px) { #podglad3d { height: 340px; } }
-@media (max-width: 819px) { .rys.przyklejony { position: sticky; top: var(--nagl, 96px); z-index: 3; }
-  .rys.przyklejony .karta { margin-bottom: 0; padding: 4px 8px; box-shadow: 0 2px 6px rgba(0,0,0,.12); }
-  .rys.przyklejony svg { max-height: 170px; } .rys.przyklejony .przycisk3d { display: none; } }
+#klaw.wyl { text-decoration: line-through; color: var(--przyg); background: #eee9e1; }
 .wiersz.mierzony { background: #fff3e3; box-shadow: 0 0 0 6px #fff3e3; border-radius: 4px; }
 svg .naroznik.aktywny, svg .aktywny { fill: #f0b46c; stroke: #8a5a2b; stroke-width: 2; opacity: 1; stroke-dasharray: none; }
 svg .znacznik { fill: none; stroke: #e07a1f; stroke-width: 3; }
@@ -132,14 +150,14 @@ svg .element { fill: #e6efe2; stroke: #4f7a3a; stroke-width: 1.2; } svg .szkic {
 svg .nr { font-size: 10px; fill: #444; } svg .pomocnicza { stroke: #b08458; stroke-width: .7; stroke-dasharray: 3 3; opacity: .7; }
 svg .woda { stroke-width: 1.3; } svg .brak { fill: #77706a; font-size: 13px; }
 #rysunek { cursor: zoom-in; }
-.powieksz { position: fixed; inset: 0; z-index: 40; background: #fff; overflow: auto; }
-.powieksz svg { width: max(100vw, 900px); max-height: none; }
-.przycisk3d { display: block; margin: 6px auto 0; font-size: 15px; }
+.powieksz { position: fixed; inset: 0; z-index: 40; background: #fff; }
+.powieksz .pelny { position: absolute; inset: 0; overflow: hidden; }
+.powieksz .pelny .zoom1 { top: 10px; left: 10px; right: auto; }
 .okno3d { position: fixed; inset: 0; z-index: 40; background: linear-gradient(#fbfaf8, #ece7df); touch-action: none; }
 .okno3d canvas { display: block; }
 .okno3d .zamknij3d { position: fixed; top: 10px; right: 10px; z-index: 41; font-size: 18px; padding: 8px 14px; box-shadow: 0 1px 6px rgba(0,0,0,.25); }
 .okno3d .podpowiedz { position: fixed; left: 50%; bottom: 18px; transform: translateX(-50%); font-size: 13px; color: #77706a; background: rgba(255,255,255,.85); padding: 6px 12px; border-radius: 6px; pointer-events: none; white-space: nowrap; }
-.powieksz button { position: fixed; top: 10px; right: 10px; z-index: 41; font-size: 18px; padding: 8px 14px; box-shadow: 0 1px 6px rgba(0,0,0,.25); }
+.powieksz > button { position: fixed; top: 10px; right: 10px; z-index: 41; font-size: 18px; padding: 8px 14px; box-shadow: 0 1px 6px rgba(0,0,0,.25); }
 details { margin-top: 8px; font-size: 13px; color: var(--przyg); }
 pre { white-space: pre-wrap; word-break: break-all; font-size: 11px; max-height: 160px; overflow: auto; background: #f6f3ee; padding: 6px; }
 </style>
