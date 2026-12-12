@@ -35,21 +35,30 @@ main { padding: 10px 10px 90px; max-width: 1100px; margin: 0 auto; }
 .obraz2d { touch-action: none; }
 .obraz2d svg { width: 100%; height: 100%; transform-origin: 0 0; }
 .naobrazie { position: absolute; top: 4px; right: 4px; z-index: 2; font-size: 17px; line-height: 1; padding: 6px 8px; background: rgba(255,255,255,.88); }
-.obrazy .zwin { position: absolute; left: 50%; bottom: -1px; transform: translate(-50%, 50%); z-index: 3; font-size: 12px; padding: 2px 14px;
-  border-radius: 999px; box-shadow: 0 1px 4px rgba(0,0,0,.2); }
+/* v85: obrazy jeden nad drugim; między nimi pasek ◀ | mierzone pole | Dalej ▶; pod nimi zwijanie obrazów i pól */
+.obrazy { grid-template-columns: minmax(0, 1fr); }
+.pasek-pola { display: flex; align-items: center; gap: 6px; }
+.pasek-pola #poleOpis { flex: 1; min-width: 0; display: flex; flex-direction: column; line-height: 1.15; }
+.pasek-pola #poleOpis small { color: var(--przyg); font-size: 11.5px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.pasek-pola #poleOpis b { font-size: 14px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.pasek-pola #poleOpis span { font-size: 13px; color: #6d461f; font-variant-numeric: tabular-nums; }
+.pasek-pola .glowny { padding: 10px 16px; font-size: 16px; }
+.pasek-pola #polePoprz { padding: 10px 12px; font-size: 16px; }
+.zwijanie { display: flex; gap: 6px; } .zwijanie button { flex: 1; font-size: 13px; padding: 5px; }
 .obrazy.zwiniete .obraz { display: none; }
-.obrazy.zwiniete .zwin { position: static; transform: none; width: 100%; font-size: 14px; padding: 6px; }
-@media (max-width: 819px) {                          /* telefon / tablet pionowo: oba obrazy obok siebie nad formularzem */
+.uklad.bez-pol .formularz { height: 0; overflow: hidden; margin: 0; }   /* schowane, ale pola dalej przyjmują pomiar z lasera */
+@media (max-width: 819px) {                          /* telefon / tablet pionowo: obrazy nad formularzem, przyklejone */
   .rys { display: contents; }
-  .obrazy { order: -2; position: sticky; top: var(--nagl, 96px); z-index: 4; grid-template-columns: 1fr 1fr;
-    background: var(--tlo); margin: -10px -10px 0; padding: 8px 10px 12px; box-shadow: 0 3px 6px -4px rgba(0,0,0,.3); }
-  .obrazy.zwiniete { padding-bottom: 8px; }
-  .obraz { height: clamp(150px, 30vh, 330px); }
+  .obrazy { order: -2; position: sticky; top: var(--nagl, 96px); z-index: 4;
+    background: var(--tlo); margin: -10px -10px 0; padding: 6px 10px 8px; box-shadow: 0 3px 6px -4px rgba(0,0,0,.3); }
+  .obraz { height: clamp(120px, 21vh, 300px); }
+  .uklad.bez-pol .obraz { height: calc((100vh - var(--nagl, 96px) - 150px) / 2); }
   .bledy { order: -1; } }
 @media (min-width: 820px) {                          /* szeroki ekran: prawa kolumna, jeden pod drugim */
   .uklad { grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr); align-items: start; }
+  .uklad.bez-pol { grid-template-columns: minmax(0, 1fr); }
   .rys { position: sticky; top: calc(var(--nagl, 96px) + 8px); }
-  .obraz { height: calc((100vh - var(--nagl, 96px) - 40px) / 2); min-height: 180px; }
+  .obraz { height: calc((100vh - var(--nagl, 96px) - 130px) / 2); min-height: 160px; }
   .rys .bledy { max-height: 30vh; overflow-y: auto; } }
 .karta { background: var(--panel); border: 1px solid var(--linia); border-radius: 10px; padding: 10px 12px; margin-bottom: 10px; }
 .karta h3 { margin: 0 0 6px; font-size: 15px; display: flex; justify-content: space-between; align-items: center; }
