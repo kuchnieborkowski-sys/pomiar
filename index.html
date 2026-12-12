@@ -52,6 +52,22 @@ details.karta summary { cursor: pointer; padding: 2px 0; }
 .wiersz-n { display: flex; justify-content: space-between; align-items: center; font-size: 13.5px; font-weight: 600; margin-bottom: 3px; }
 .dodaj { display: flex; flex-wrap: wrap; gap: 4px 10px; margin-top: 4px; }
 .info { font-size: 13px; color: var(--przyg); margin: 4px 0 0; }
+/* układ: ściany, narożniki, media „+” (2026-12-12) */
+.przel { display: flex; flex-wrap: wrap; gap: 6px; }
+.przel button { flex: 1 1 auto; font-size: 14px; padding: 8px 6px; }
+.przel button.akt, .kier button.akt { background: #f3e6d7; border-color: var(--akcent); color: #6d461f; font-weight: 600; }
+.przel button:disabled { opacity: 1; background: #f3e6d7; border-color: var(--akcent); color: #6d461f; font-weight: 600; }
+.licznik { display: flex; align-items: center; gap: 8px; padding: 4px 0; border-top: 1px solid #eee9e1; }
+.licznik span { flex: 1; font-size: 14px; } .licznik b { min-width: 18px; text-align: center; }
+.licznik button { min-width: 42px; font-size: 18px; font-weight: 700; padding: 4px 0; }
+.sciana-media { border-top: 1px solid #eee9e1; padding: 6px 0 2px; } .sciana-media > b { font-size: 14px; }
+.media { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 5px; }
+.medium { display: inline-flex; } .medium button:first-child:not(:last-child) { border-radius: 8px 0 0 8px; }
+.medium b { color: #fff; background: var(--akcent); border-radius: 999px; padding: 0 6px; font-size: 12px; margin-left: 3px; }
+.medium .minus { border-left: 0; border-radius: 0 8px 8px 0; font-weight: 700; padding: 6px 10px; }
+.kier { display: inline-flex; gap: 4px; margin-left: auto; margin-right: 6px; }
+.kier button { font-size: 12.5px; padding: 3px 7px; font-weight: 600; }
+button.dalej { width: 100%; padding: 12px; font-size: 16px; margin-bottom: 10px; }
 .roznica { font-size: 13px; margin-top: 6px; color: #9a6400; }
 .bledy div { background: #fbe6e4; color: var(--blad); border-radius: 7px; padding: 6px 9px; font-size: 13.5px; margin-top: 6px; }
 svg { display: block; width: 100%; height: auto; }
@@ -95,6 +111,7 @@ svg .przejscie { fill: #fff; stroke: #8f877b; stroke-dasharray: 4 3; }
 svg .naroznik { fill: #c9bfb0; stroke: #8f877b; } svg .naroznik-gorny { fill: #c9bfb0; fill-opacity: .6; stroke: #8f877b; stroke-dasharray: 5 3; }
 svg .linia-wym { stroke: #b08458; stroke-width: 1; fill: none; } svg .podloga { stroke: #6f675c; stroke-width: 2; }
 svg .gniazdko { fill: #fff2dc; stroke: #b7791f; stroke-width: 1.3; } svg .box { fill: url(#kreski); stroke: #6d461f; stroke-width: 1.2; }
+svg .element { fill: #e6efe2; stroke: #4f7a3a; stroke-width: 1.2; } svg .szkic { stroke-dasharray: 4 3; opacity: .55; }
 svg .nr { font-size: 10px; fill: #444; } svg .pomocnicza { stroke: #b08458; stroke-width: .7; stroke-dasharray: 3 3; opacity: .7; }
 svg .woda { stroke-width: 1.3; } svg .brak { fill: #77706a; font-size: 13px; }
 #rysunek { cursor: zoom-in; }
