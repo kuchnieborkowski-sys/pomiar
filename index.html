@@ -17,6 +17,9 @@ html, body { margin: 0; background: var(--tlo); color: var(--tekst); font: 16px/
 header { position: sticky; top: 0; z-index: 5; background: var(--panel); border-bottom: 1px solid var(--linia); padding: 8px 10px 6px; }
 .gora { display: flex; gap: 6px; align-items: center; }
 .gora input { flex: 1; min-width: 0; font-size: 17px; padding: 7px 9px; border: 1px solid #cfc9bf; border-radius: 8px; }
+.gora button { white-space: nowrap; }
+/* 2026-12-13: wąski telefon – przyciski (z 📷) się nie mieszczą: ◀ + nazwa w pierwszym wierszu, przyciski pod nimi */
+@media (max-width: 559px) { .gora { flex-wrap: wrap; } .gora #wstecz { order: -2; } .gora #nazwa { order: -1; flex-basis: calc(100% - 44px); } }
 button { font: inherit; border: 1px solid var(--linia); background: #fff; color: var(--tekst); border-radius: 8px; padding: 8px 11px; }
 button.glowny { background: var(--akcent); border-color: var(--akcent); color: #fff; font-weight: 600; }
 button.maly { padding: 6px 9px; font-size: 14px; }
@@ -161,6 +164,14 @@ svg .lw { stroke: #b08458; fill: none; }
 .okno-tlo .okno h3 { margin: 0; font-size: 17px; display: flex; justify-content: space-between; align-items: baseline; }
 .okno-tlo .okno small { color: var(--przyg); font-size: 12.5px; margin-bottom: 8px; text-align: center; }
 .okno-tlo .okno button { padding: 11px; font-size: 16px; }
+/* 2026-12-13: zdjęcia pomiaru */
+.okno-tlo .okno.galeria { max-width: 720px; max-height: 92vh; overflow-y: auto; }
+.okno.galeria h3 button { padding: 6px 10px; font-size: 15px; }
+.miniatury { display: grid; grid-template-columns: repeat(auto-fill, minmax(110px, 1fr)); gap: 8px; margin: 8px 0; }
+.mini { position: relative; } .mini img { width: 100%; aspect-ratio: 1; object-fit: cover; border-radius: 8px; display: block; cursor: zoom-in; }
+.mini span { position: absolute; left: 4px; top: 4px; background: rgba(0,0,0,.6); color: #fff; font-size: 12px; padding: 1px 6px; border-radius: 6px; }
+.okno-tlo .mini .usun { position: absolute; right: 2px; top: 2px; background: rgba(255,255,255,.9); border-radius: 50%; padding: 2px 8px; font-size: 18px; }
+.okno.galeria.duze img { width: 100%; max-height: 80vh; object-fit: contain; display: block; }
 /* rysunek ściany z wymiarami (ten sam co w PDF – Rysunki.rysujWidok) */
 svg .wymiar { fill: #6d461f; font-size: 11.5px; } svg .podpis { fill: #77706a; font-size: 11px; }
 svg .przejscie { fill: #fff; stroke: #8f877b; stroke-dasharray: 4 3; }
