@@ -52,19 +52,24 @@ main { padding: 10px 10px 90px; max-width: 1100px; margin: 0 auto; }
 .pasek-pola #polePoprz { padding: 10px 12px; font-size: 16px; }
 .zwijanie { display: flex; gap: 6px; } .zwijanie button { flex: 1; font-size: 13px; padding: 5px; }
 .obrazy.zwiniete .obraz { display: none; }
+/* 2026-12-13: rzut / 3D włączane osobno; jeden obraz – dwa razy wyższy (--ile: ile obrazów dzieli wysokość) */
+.zwijanie .przel { flex: 0 0 auto; padding: 5px 9px; } .zwijanie .przel.akt { background: #f3e6d7; border-color: var(--akcent); color: #6d461f; font-weight: 600; }
+.obrazy.bez-2d .obraz2d, .obrazy.bez-3d .podglad3d { display: none; }
+.obrazy { --ile: 2; } .obrazy.bez-2d, .obrazy.bez-3d { --ile: 1; }
 .uklad.bez-pol .formularz { height: 0; overflow: hidden; margin: 0; }   /* schowane, ale pola dalej przyjmują pomiar z lasera */
 @media (max-width: 819px) {                          /* telefon / tablet pionowo: obrazy nad formularzem, przyklejone */
   .rys { display: contents; }
   .obrazy { order: -2; position: sticky; top: var(--nagl, 96px); z-index: 4;
     background: var(--tlo); margin: -10px -10px 0; padding: 6px 10px 8px; box-shadow: 0 3px 6px -4px rgba(0,0,0,.3); }
   .obraz { height: clamp(120px, 21vh, 300px); }
-  .uklad.bez-pol .obraz { height: calc((100vh - var(--nagl, 96px) - 150px) / 2); }
+  .obrazy.bez-2d .obraz, .obrazy.bez-3d .obraz { height: clamp(240px, 42vh, 600px); }
+  .uklad.bez-pol .obraz { height: calc((100vh - var(--nagl, 96px) - 150px) / var(--ile)); }
   .bledy { order: -1; } }
 @media (min-width: 820px) {                          /* szeroki ekran: prawa kolumna, jeden pod drugim */
   .uklad { grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr); align-items: start; }
   .uklad.bez-pol { grid-template-columns: minmax(0, 1fr); }
   .rys { position: sticky; top: calc(var(--nagl, 96px) + 8px); }
-  .obraz { height: calc((100vh - var(--nagl, 96px) - 130px) / 2); min-height: 160px; }
+  .obraz { height: calc((100vh - var(--nagl, 96px) - 130px) / var(--ile)); min-height: 160px; }
   .rys .bledy { max-height: 30vh; overflow-y: auto; } }
 .karta { background: var(--panel); border: 1px solid var(--linia); border-radius: 10px; padding: 10px 12px; margin-bottom: 10px; }
 .karta h3 { margin: 0 0 6px; font-size: 15px; display: flex; justify-content: space-between; align-items: center; }
