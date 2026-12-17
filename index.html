@@ -80,7 +80,7 @@ main { padding: 10px 10px 90px; max-width: 1100px; margin: 0 auto; }
 .karta small { color: var(--przyg); font-weight: 400; font-size: 12.5px; }
 .pola { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px 8px; }
 .pola.trzy { grid-template-columns: repeat(3, minmax(0, 1fr)); }
-label { display: block; font-size: 12.5px; color: var(--przyg); }
+label { display: block; font-size: 14.5px; color: var(--przyg); }   /* 2026-12-17: +2 (user) */
 /* v71: w parze pól okienka zawsze w jednym poziomie – dwuwierszowy opis spycha w górę tylko napis, nie okienko */
 .pola > label { display: flex; flex-direction: column; justify-content: flex-end; }
 label input { display: block; width: 100%; margin-top: 2px; font-size: 19px; padding: 7px 8px; text-align: right; border: 1px solid #cfc9bf;
@@ -120,6 +120,7 @@ textarea.uwagi { width: 100%; box-sizing: border-box; font: inherit; font-size: 
 .zasl span { font-size: 14px; } .zasl small { font-size: 12.5px; color: #b08458; }
 .licznik.gorny { border-top: 1px dashed #eee9e1; } .licznik.gorny span { color: var(--przyg); padding-left: 10px; }
 .licznik button.drugi { min-width: auto; font-size: 13.5px; font-weight: 600; padding: 6px 8px; }
+.licznik button.podw { margin-left: 2px; font-weight: 500; color: inherit; } .licznik button.podw.akt { background: #f3e3cf; border-color: #c9a27a; color: #6b4320; }
 #podglad3d { cursor: grab; height: 100%; position: relative; overflow: hidden; width: 100%; }
 #podglad3d canvas { display: block; position: absolute; inset: 0; width: 100% !important; height: 100% !important; }
 #klaw.wyl { text-decoration: line-through; color: var(--przyg); background: #eee9e1; }
@@ -176,6 +177,7 @@ svg .lw { stroke: #b08458; fill: none; }
 svg .wymiar { fill: #6d461f; font-size: 11.5px; } svg .podpis { fill: #77706a; font-size: 11px; }
 svg .przejscie { fill: #fff; stroke: #8f877b; stroke-dasharray: 4 3; }
 svg .naroznik { fill: #c9bfb0; stroke: #8f877b; } svg .naroznik-gorny { fill: #c9bfb0; fill-opacity: .6; stroke: #8f877b; stroke-dasharray: 5 3; }
+svg .naroznik-gorny.podw { fill: #fff; fill-opacity: 1; stroke: #4a7fb5; stroke-width: 1.5; }   /* sufit podwieszany – biały */
 svg .linia-wym { stroke: #b08458; stroke-width: 1; fill: none; } svg .podloga { stroke: #6f675c; stroke-width: 2; }
 svg .gniazdko { fill: #2b2b2b; stroke: #000; stroke-width: 1.3; } svg .gniazdko.wlacznik { fill: #fff2dc; stroke: #b7791f; } svg .box { fill: url(#kreski); stroke: #6d461f; stroke-width: 1.2; }
 svg .element { fill: #e6efe2; stroke: #4f7a3a; stroke-width: 1.2; } svg .szkic { stroke-dasharray: 4 3; opacity: .55; }
