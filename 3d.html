@@ -42,7 +42,7 @@ try {
   pm.narozniki ??= {}; pm.narozniki_gorne ??= {};
   for (const n of ['przednia', 'lewa', 'prawa', 'lewa_tylna', 'prawa_tylna']) pm.sciany[n] ??= {};
   if (pm.nazwa) { document.getElementById('tytul').textContent = pm.nazwa; document.title = pm.nazwa + ' – widok 3D'; }
-  pokaz(document.getElementById('scena'), pm);
+  pokaz(document.getElementById('scena'), pm, { katy: window.Rysunki.katySciany?.(pm) });
 } catch (e) {
   blad(e.message === 'brak' ? 'Ten link nie zawiera pomiaru.<br>Otwórz link z PDF z aplikacji Pomiar ścian.' : 'Nie udało się pokazać widoku 3D.<br>' + e.message);
 }
